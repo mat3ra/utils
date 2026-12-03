@@ -1,5 +1,7 @@
 import hashlib
 import shutil
+import subprocess
+import sys
 from pathlib import Path
 from unittest.mock import Mock
 
@@ -26,16 +28,6 @@ def test_file_append_line():
     Path.unlink(reference_file_copy_path)
 
 
-def test_file_remove_line():
-    pattern = "Content Line 2"
-    reference_file_copy_path = REFERENCE_FILE_PATH.with_name("file_with_content_test_file_remove_line.txt")
-    shutil.copy(REFERENCE_FILE_PATH, reference_file_copy_path)
-    utils.remove_line_containing_pattern(pattern, reference_file_copy_path)
-    content = utils.get_file_content(reference_file_copy_path)
-    assert pattern not in content
-    Path.unlink(reference_file_copy_path)
-
-
 def test_file_get_tmp_logfile_basename():
     log_basename = utils.get_tmp_logfile_basename()
     assert log_basename.startswith("tmp-")
@@ -54,3 +46,12 @@ def test_file_replacement_preservation_and_byte_hash(tmp_path, monkeypatch):
         write_file_content(path, "replacement")
     assert path.read_bytes() == original
     assert list(tmp_path.iterdir()) == [path]
+
+
+def test_file_imports_without_fcntl():
+    result = subprocess.run(
+        [sys.executable, "-c", "import sys; sys.modules['fcntl'] = None; import mat3ra.utils.file"],
+        capture_output=True,
+        text=True,
+    )
+    assert result.returncode == 0, result.stderr

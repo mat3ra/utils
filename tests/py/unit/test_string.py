@@ -86,3 +86,8 @@ end program
     assert not any("This is a fortran header comment" in line for line in cleaned_lines)
     assert not any("inline fortran comment" in line for line in cleaned_lines)
     assert any("not a fortran comment marker" in line for line in cleaned_lines)
+
+
+def test_get_markdown_title():
+    assert utils.get_markdown_title("Text.\n\n ## Create a slab \n\n# Later heading\n") == "Create a slab"
+    assert utils.get_markdown_title("Text without a heading.\n#hashtag\n") == ""

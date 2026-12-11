@@ -81,9 +81,11 @@ def _get_formula_match_level(query_word: str, formula: str) -> int:
 
 
 def _get_name_word_match_level(query_word: str, name_word: str) -> int:
-    if name_word.casefold() == query_word.casefold():
+    if not _get_reduced_composition(query_word):
+        query_word, name_word = query_word.casefold(), name_word.casefold()
+    if name_word == query_word:
         return WHOLE_WORD
-    if name_word.casefold().startswith(query_word.casefold()):
+    if name_word.startswith(query_word):
         return WORD_BEGINNING
     return NO_MATCH
 
@@ -116,9 +118,10 @@ def rank_materials_by_query(query: str, materials: List[dict]) -> List[dict]:
     Returns the materials (dicts with "name" and "formula") matching every word of ``query``, best match first.
 
     A query word that is a formula ("Ni", "HfO2", "C6H6") finds the same reduced composition first, then
-    compositions containing all of its elements, then name words. Any other word ("ni", "tin", "fcc") finds name
-    words only. Name words match regardless of case, whole first, then by their beginning, never inside a word:
-    "ni" finds "Nickel" and "Nitride", not "Platinum". Words are runs of letters and digits.
+    compositions containing all of its elements, then name words with its letter case ("Ni" finds "Nitride").
+    Any other word ("ni", "tin", "fcc") finds name words only, regardless of case. Name words match whole first,
+    then by their beginning, never inside a word: "ni" finds "Nickel" and "nitrate", not "Platinum". Words are runs
+    of letters and digits.
 
     A material ranks by its weakest query word, then by fewer name words left unmatched, then by shorter name,
     then alphabetically by name.

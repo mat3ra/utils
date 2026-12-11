@@ -86,6 +86,7 @@ MATERIALS = [
     {"name": "Tinstone", "formula": "SnO2"},
     {"name": "Titanium Nitride", "formula": "TiN"},
     {"name": "Titanium Carbonitride", "formula": "TiCN"},
+    {"name": "nscf", "formula": ""},
 ]
 
 
@@ -103,6 +104,7 @@ MATERIALS = [
         ("C6H6", ["Benzene", "Glyoxal", "Methanol"]),
         ("CH3OH", ["Methanol", "Glyoxal"]),
         ("Ni oxide", ["Nickel Oxide"]),
+        ("NSCF", ["nscf"]),
         ("", []),
         ("C0", []),
     ],

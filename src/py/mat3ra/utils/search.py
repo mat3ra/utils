@@ -70,9 +70,7 @@ def _get_reduced_composition(formula: str) -> Dict[str, int]:
     return {symbol: count // divisor for symbol, count in composition.items()}
 
 
-def _get_formula_match_level(query_word: str, formula: str) -> int:
-    query_composition = _get_reduced_composition(query_word)
-    composition = _get_reduced_composition(formula)
+def _get_formula_match_level(query_composition: Dict[str, int], composition: Dict[str, int]) -> int:
     if query_composition and query_composition == composition:
         return SAME_COMPOSITION
     if query_composition and query_composition.keys() <= composition.keys():
@@ -80,8 +78,8 @@ def _get_formula_match_level(query_word: str, formula: str) -> int:
     return NO_MATCH
 
 
-def _get_name_word_match_level(query_word: str, name_word: str) -> int:
-    if not _get_reduced_composition(query_word):
+def _get_name_word_match_level(query_word: str, name_word: str, is_case_sensitive: bool) -> int:
+    if not is_case_sensitive:
         query_word, name_word = query_word.casefold(), name_word.casefold()
     if name_word == query_word:
         return WHOLE_WORD
@@ -90,26 +88,28 @@ def _get_name_word_match_level(query_word: str, name_word: str) -> int:
     return NO_MATCH
 
 
-def _get_sort_key(query_words: List[str], material: dict) -> Tuple[int, int, int, str]:
+def _get_sort_key(query_words: List[Tuple[str, Dict[str, int]]], material: dict) -> Tuple[int, int, int, str]:
     """
     Returns the level of the material's weakest query word match, the count of its name words no query word matches,
     the length of its name and the name.
     """
+    composition = _get_reduced_composition(material["formula"])
     name_words = WORD_PATTERN.findall(material["name"])
+    name_word_levels = [
+        [
+            _get_name_word_match_level(word, name_word, bool(query_composition and composition))
+            for name_word in name_words
+        ]
+        for word, query_composition in query_words
+    ]
     weakest_level = max(
         (
-            min(
-                [_get_formula_match_level(query_word, material["formula"])]
-                + [_get_name_word_match_level(query_word, name_word) for name_word in name_words]
-            )
-            for query_word in query_words
+            min([_get_formula_match_level(query_composition, composition)] + levels)
+            for (_, query_composition), levels in zip(query_words, name_word_levels)
         ),
         default=NO_MATCH,
     )
-    unmatched_word_count = sum(
-        all(_get_name_word_match_level(query_word, name_word) == NO_MATCH for query_word in query_words)
-        for name_word in name_words
-    )
+    unmatched_word_count = sum(all(level == NO_MATCH for level in levels) for levels in zip(*name_word_levels))
     return weakest_level, unmatched_word_count, len(material["name"]), material["name"]
 
 
@@ -118,14 +118,15 @@ def rank_materials_by_query(query: str, materials: List[dict]) -> List[dict]:
     Returns the materials (dicts with "name" and "formula") matching every word of ``query``, best match first.
 
     A query word that is a formula ("Ni", "HfO2", "C6H6") finds the same reduced composition first, then
-    compositions containing all of its elements, then name words with its letter case ("Ni" finds "Nitride").
-    Any other word ("ni", "tin", "fcc") finds name words only, regardless of case. Name words match whole first,
+    compositions containing all of its elements, then name words with its letter case ("Ni" finds "Nitride"); on items
+    whose own formula does not parse (workflows, formula "") it is a plain word. Any other word ("ni", "tin", "fcc")
+    finds name words only, regardless of case. Name words match whole first,
     then by their beginning, never inside a word: "ni" finds "Nickel" and "nitrate", not "Platinum". Words are runs
     of letters and digits.
 
     A material ranks by its weakest query word, then by fewer name words left unmatched, then by shorter name,
     then alphabetically by name.
     """
-    query_words = WORD_PATTERN.findall(query)
+    query_words = [(word, _get_reduced_composition(word)) for word in WORD_PATTERN.findall(query)]
     matches = [(_get_sort_key(query_words, material), material) for material in materials]
     return [material for sort_key, material in sorted(matches, key=lambda match: match[0]) if sort_key[0] != NO_MATCH]

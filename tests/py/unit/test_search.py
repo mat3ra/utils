@@ -65,3 +65,47 @@ def test_find_by_key_or_regex(items, key, value, value_regex, expected_symbol, s
         else:
             assert result.symbol == expected_symbol
 
+
+MATERIALS = [
+    {"name": "Nickel", "formula": "Ni"},
+    {"name": "Nickel Oxide", "formula": "NiO"},
+    {"name": "Niobium Nitride", "formula": "NbN"},
+    {"name": "Boron Nitride", "formula": "BN"},
+    {"name": "Sodium Nitrate", "formula": "NaNO3"},
+    {"name": "Platinum", "formula": "Pt"},
+    {"name": "Silicon FCC", "formula": "Si2"},
+    {"name": "Silica", "formula": "SiO2"},
+    {"name": "Silicon Germanium", "formula": "SiGe"},
+    {"name": "Hafnium Dioxide", "formula": "HfO2"},
+    {"name": "HfO2(001)-Si(001) Interface", "formula": "HfSi2O2"},
+    {"name": "Graphene", "formula": "C"},
+    {"name": "Benzene", "formula": "H6C6"},
+    {"name": "Methanol", "formula": "CH4O"},
+    {"name": "Glyoxal", "formula": "C2H2O2"},
+    {"name": "Grey Tin", "formula": "Sn"},
+    {"name": "Tinstone", "formula": "SnO2"},
+    {"name": "Titanium Nitride", "formula": "TiN"},
+    {"name": "Titanium Carbonitride", "formula": "TiCN"},
+]
+
+
+@pytest.mark.parametrize(
+    "query,expected_names",
+    [
+        ("Ni", ["Nickel", "Nickel Oxide", "Niobium Nitride", "Boron Nitride", "Sodium Nitrate", "Titanium Nitride"]),
+        ("ni", ["Nickel", "Niobium Nitride", "Nickel Oxide", "Boron Nitride", "Sodium Nitrate", "Titanium Nitride"]),
+        ("Si", ["Silicon FCC", "Silica", "Silicon Germanium", "HfO2(001)-Si(001) Interface"]),
+        ("HfO2", ["Hafnium Dioxide", "HfO2(001)-Si(001) Interface"]),
+        ("C", ["Graphene", "Benzene", "Glyoxal", "Methanol", "Titanium Carbonitride"]),
+        ("TiN", ["Titanium Nitride", "Titanium Carbonitride", "Grey Tin", "Tinstone"]),
+        ("tin", ["Grey Tin", "Tinstone"]),
+        ("fcc", ["Silicon FCC"]),
+        ("C6H6", ["Benzene", "Glyoxal", "Methanol"]),
+        ("CH3OH", ["Methanol", "Glyoxal"]),
+        ("Ni oxide", ["Nickel Oxide"]),
+        ("", []),
+        ("C0", []),
+    ],
+)
+def test_rank_materials_by_query(query, expected_names):
+    assert [material["name"] for material in utils.rank_materials_by_query(query, MATERIALS)] == expected_names

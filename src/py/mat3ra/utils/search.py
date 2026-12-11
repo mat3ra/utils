@@ -11,14 +11,7 @@ T = TypeVar("T")
 
 WORD_PATTERN = re.compile(r"[^\W_]+")
 ELEMENT_COUNT_PATTERN = re.compile(rf"({'|'.join(sorted(PERIODIC_TABLE, key=len, reverse=True))})([1-9]\d*)?")
-
-
-class MatchLevelEnum(IntEnum):
-    SAME_COMPOSITION = 0
-    CONTAINS_ELEMENTS = 1
-    WHOLE_WORD = 2
-    WORD_BEGINNING = 3
-    NO_MATCH = 4
+MatchLevelEnum = IntEnum("MatchLevelEnum", "SAME_COMPOSITION CONTAINS_ELEMENTS WHOLE_WORD WORD_BEGINNING NO_MATCH")
 
 
 def find_by_key_or_regex(

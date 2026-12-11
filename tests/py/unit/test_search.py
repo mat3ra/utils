@@ -87,6 +87,8 @@ MATERIALS = [
     {"name": "Titanium Nitride", "formula": "TiN"},
     {"name": "Titanium Carbonitride", "formula": "TiCN"},
     {"name": "nscf", "formula": ""},
+    {"name": "Zeolite", "formula": None},
+    {"name": "Zircon"},
 ]
 
 
@@ -105,6 +107,8 @@ MATERIALS = [
         ("CH3OH", ["Methanol", "Glyoxal"]),
         ("Ni oxide", ["Nickel Oxide"]),
         ("NSCF", ["nscf"]),
+        ("zeolite", ["Zeolite"]),
+        ("zircon", ["Zircon"]),
         ("", []),
         ("C0", []),
     ],

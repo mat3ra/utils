@@ -1,5 +1,6 @@
 // eslint-disable-next-line import/no-extraneous-dependencies
 import { Decimal } from "decimal.js";
+// @ts-ignore - TS1479: mathjs types are marked as ESM only, although it ships a CommonJS build too
 import * as mathjs from "mathjs";
 
 import { tolerance as TOLERANCE } from "./constants";

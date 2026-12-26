@@ -1,3 +1,4 @@
+// eslint-disable-next-line import/no-extraneous-dependencies
 import { Decimal } from "decimal.js";
 import * as mathjs from "mathjs";
 
@@ -16,7 +17,7 @@ const /**
      * @param v2 Vector 2
      */
     product = (v1: number[], v2: number[]): number[] | number => {
-        return mathjs.multiply(v1, mathjs.transpose(v2));
+        return mathjs.multiply(v1, mathjs.transpose(v2)) as number;
     },
     /**
      * @summary Returns length of a vector.

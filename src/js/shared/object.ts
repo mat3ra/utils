@@ -298,7 +298,6 @@ export function mergeTerminalNodes<T = string>(tree: Tree<T>, unique = false): T
     return unique ? [...new Set(terminalValues)] : terminalValues;
 }
 
-
 /**
  * Flattens nested object structure to single-level object.
  * Useful for extracting entities from deeply nested configurations.
@@ -346,10 +345,7 @@ export function flattenNestedObjects<T>(
  * // { a: { val: "resolved" }, b: [{ val: "resolved" }] }
  * ```
  */
-export function mapObjectDeep(
-    object: any,
-    mapValue: (node: any) => any | undefined,
-): any {
+export function mapObjectDeep(object: any, mapValue: (node: any) => any | undefined): any {
     if (typeof object !== "object" || object === null) {
         return object;
     }

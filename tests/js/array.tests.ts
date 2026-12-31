@@ -1,4 +1,5 @@
 import { expect } from "chai";
+
 import { normalizeToArray, sortArrayByOrder } from "../../src/js/shared/array";
 
 describe("Array sort", () => {

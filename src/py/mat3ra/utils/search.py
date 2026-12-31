@@ -45,4 +45,3 @@ def find_by_key_or_regex(
             if item_value is not None and pattern.search(str(item_value)):
                 return item
     return None
-

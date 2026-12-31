@@ -21,7 +21,7 @@ ELEMENTS_WITH_NONE = [
     ElementMock("X", "Unknown", 999, None),
 ]
 
-EMPTY_LIST = []
+EMPTY_LIST: list[ElementMock] = []
 
 KEY_SYMBOL = "symbol"
 KEY_NAME = "name"
@@ -64,4 +64,3 @@ def test_find_by_key_or_regex(items, key, value, value_regex, expected_symbol, s
             assert result is None
         else:
             assert result.symbol == expected_symbol
-

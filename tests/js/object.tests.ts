@@ -173,7 +173,7 @@ describe("sortKeysDeepForObjectWithExclude", () => {
         const expectedObj = {
             x: { a: 1, b: 2, c: 3 },
             y: { f: 9, d: 5, e: 7 },
-        }
+        };
 
         const result = sortKeysDeepForObjectWithExclude(obj, ["f"]);
         expect(result).to.deep.equal(expectedObj);

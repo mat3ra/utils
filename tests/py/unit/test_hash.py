@@ -1,13 +1,13 @@
-import pytest
-from pydantic import BaseModel
 from typing import Optional
 
+import pytest
 from mat3ra.utils.object import (
     calculate_hash_from_object,
     remove_timestampable_keys,
     sort_keys_deep,
 )
 from mat3ra.utils.string import remove_comments_from_source_code, remove_empty_lines_from_string
+from pydantic import BaseModel
 
 
 @pytest.mark.parametrize(

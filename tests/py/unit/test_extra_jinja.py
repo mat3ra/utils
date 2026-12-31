@@ -1,6 +1,6 @@
-import pytest
 from pathlib import Path
 
+import pytest
 from jinja2 import TemplateError
 from mat3ra.utils.extra import jinja as utils
 

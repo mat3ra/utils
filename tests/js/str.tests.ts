@@ -91,8 +91,7 @@ echo "Starting calculation"
 
         // Check that actual code is preserved
         expect(cleanedLines[0]).to.equal("#!/bin/bash");
-        expect(cleanedLines.some((line) => line.includes('export JOB_NAME="pw_scf"'))).to.be
-            .true;
+        expect(cleanedLines.some((line) => line.includes('export JOB_NAME="pw_scf"'))).to.be.true;
         expect(cleanedLines.some((line) => line.includes('echo "Starting calculation"'))).to.be
             .true;
         // Check that comments are removed

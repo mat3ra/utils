@@ -1,5 +1,4 @@
 import numpy as np
-
 from mat3ra.utils.rounding import RoundingMethodEnum, round_custom
 
 

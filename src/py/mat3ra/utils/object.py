@@ -72,11 +72,7 @@ def _filter_out_none_values_recursive(obj: Any, keep_as_none_set: set) -> Any:
             if v is not None or k in keep_as_none_set
         }
     elif isinstance(obj, list):
-        return [
-            _filter_out_none_values_recursive(item, keep_as_none_set)
-            for item in obj
-            if item is not None
-        ]
+        return [_filter_out_none_values_recursive(item, keep_as_none_set) for item in obj if item is not None]
     else:
         return obj
 

@@ -1,5 +1,5 @@
 import re
-from typing import Union, Any, Dict
+from typing import Any, Dict, Union
 
 
 def convert_js_flags_to_python(flags: str) -> int:
@@ -56,11 +56,8 @@ def regex_search(content: str, pattern: Union[str, re.Pattern], flags: int = 0, 
 
     return match
 
-def regex_search_by_schema(
-    content: str,
-    schema: Dict[str, Any],
-    find_all: bool = False
-) -> Any:
+
+def regex_search_by_schema(content: str, schema: Dict[str, Any], find_all: bool = False) -> Any:
     """
     Executes a regex search using a configuration schema block.
     The schema is based on the regex repo:
@@ -76,9 +73,4 @@ def regex_search_by_schema(
     schema_flags = schema.get("flags", [])
     python_flags = convert_js_flags_to_python("".join(schema_flags))
 
-    return regex_search(
-        pattern=regex_pattern,
-        content=content,
-        flags=python_flags,
-        find_all=find_all
-    )
+    return regex_search(pattern=regex_pattern, content=content, flags=python_flags, find_all=find_all)

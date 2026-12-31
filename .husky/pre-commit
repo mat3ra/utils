@@ -1,10 +1,10 @@
 #!/bin/sh
 . "$(dirname "$0")/_/husky.sh"
 
-SRC_PATTERN="constants\.json$"
+SRC_PATTERN="^(src/shared/constants\.yaml|scripts/build_constants\.js)$"
 if git diff --cached --name-only | grep --quiet -E "$SRC_PATTERN"
 then
-  echo "JSON assets changed. Running build scripts."
+  echo "Constants changed. Running build scripts."
   # Run your custom script to generate constants.py and constants.js
   npm run build:constants
 

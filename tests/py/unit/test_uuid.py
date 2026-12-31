@@ -1,8 +1,9 @@
 import re
+
 import pytest
 from mat3ra.utils.uuid import get_uuid, get_uuid_from_namespace
 
-UUID_PATTERN = re.compile(r'^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$')
+UUID_PATTERN = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
 TEST_SEED_1 = "test_seed_1"
 TEST_SEED_2 = "test_seed_2"
 TEST_NAMESPACE = "00000000-0000-4000-8000-000000000000"

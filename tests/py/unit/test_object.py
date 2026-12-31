@@ -18,7 +18,7 @@ REFERENCE_OBJECT_WITH_NONES = {
         "nested_key2": None,
     },
     "key4": [1, 2, None, 4],
-    "key5": None
+    "key5": None,
 }
 REFERENCE_OBJECT_WITH_SOME_NONES_FILTERED = {
     "key1": "value1",
@@ -27,7 +27,7 @@ REFERENCE_OBJECT_WITH_SOME_NONES_FILTERED = {
         "nested_key2": None,
     },
     "key4": [1, 2, 4],
-    "key5": None
+    "key5": None,
 }
 
 

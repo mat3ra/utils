@@ -49,16 +49,17 @@ const /**
         return angleUpTo180 < 90 ? angleUpTo180 : 180 - angleUpTo180;
     },
     /**
-     * @summary Returns distance between 2 vectors.
+     * @summary Returns distance between 2 vectors, or undefined if their dimensions differ.
      * @param v1 {Number[]} Vector
      * @param v2 {Number[]} Vector
-     * @return {Number}
+     * @return {Number | undefined}
      */
-    vDist = (v1: number[], v2: number[]) => {
+    vDist = (v1: number[], v2: number[]): number | undefined => {
         if (v1.length !== v2.length) {
             console.error(
                 "Attempting to calculate distance between vectors of different dimensionality",
             );
+            return undefined;
         }
         return vlen(v1.map((coordinate, index) => coordinate - v2[index]));
     },

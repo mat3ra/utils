@@ -1,6 +1,10 @@
 import { expect } from "chai";
 
-import math from "../../src/js/shared/math";
+import math, {
+    roundArrayOrNumber,
+    roundCustom,
+    RoundingMethodEnum,
+} from "../../src/js/shared/math";
 
 describe("Math", () => {
     it("should re-export mathjs functions", () => {
@@ -20,6 +24,34 @@ describe("Math", () => {
         expect(math.vDist([1, 1, 1], [1, 1, 3])).to.be.equal(2);
         expect(math.angle([1, 0, 0], [0, 1, 0], "deg")).to.be.closeTo(90, 1e-12);
         expect(math.angleUpTo90([1, 0, 0], [-1, 1, 0], "deg")).to.be.closeTo(45, 1e-12);
+    });
+
+    it("should not compare vectors of different dimensions", () => {
+        expect(math.vDist([1, 2], [1, 2, 3])).to.be.equal(undefined);
+        expect(math.vDist([1, 2, 3], [1, 2])).to.be.equal(undefined);
+        expect(math.vEqualWithTolerance([1, 2], [1, 2, 3])).to.be.equal(false);
+    });
+
+    it("should compare vectors within tolerance", () => {
+        const vector = [1, 2, 3];
+        expect(math.vEqualWithTolerance(vector, [1.0001, 2.0001, 3.0001], 0.001)).to.be.equal(true);
+        expect(math.vEqualWithTolerance(vector, [1.1, 2.1, 3.1], 0.001)).to.be.equal(false);
+    });
+
+    it("should round exact halves according to the rounding method", () => {
+        const { Bankers, HalfAwayFromZero } = RoundingMethodEnum;
+        const values = [0.5, 1.5, 2.5, -1.5, -2.5];
+        expect(roundArrayOrNumber(values, 0, Bankers)).to.be.deep.equal([0, 2, 2, -2, -2]);
+        expect(roundArrayOrNumber(values, 0, HalfAwayFromZero)).to.be.deep.equal([1, 2, 3, -2, -3]);
+    });
+
+    it("should round exact halves to even by default, as the Python version does", () => {
+        expect(roundCustom(2.5)).to.be.equal(2);
+        expect(roundCustom(2.675, 2)).to.be.equal(2.68);
+        // halving coordinates with 9 decimals, e.g. in a 2x2x2 supercell, gives exact halves
+        expect(roundArrayOrNumber([0.3905537125, 0.3905537135])).to.be.deep.equal([
+            0.390553712, 0.390553714,
+        ]);
     });
 
     it("should return the fractional part wrapped into [0, 1)", () => {
